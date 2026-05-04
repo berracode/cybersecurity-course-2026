@@ -26,14 +26,14 @@ public class AuthController {
         return "login";
     }
 
-    @PostMapping("/login")
-    public String processLogin(@RequestParam("cf-turnstile-response") String captchaToken) {
-        if (turnstileService.isTokenValid(captchaToken)) {
-            return "redirect:/";
-        } else {
-            return "redirect:/login?error=captcha";
-        }
-    }
+//    @PostMapping("/login")
+//    public String processLogin(@RequestParam("cf-turnstile-response") String captchaToken) {
+//        if (turnstileService.isTokenValid(captchaToken)) {
+//            return "redirect:/";
+//        } else {
+//            return "redirect:/login?error=captcha";
+//        }
+//    }
 
 
     @GetMapping("/register")

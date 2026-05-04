@@ -7,7 +7,7 @@ import java.util.Map;
 @Service
 public class TurnstileService {
 
-    private final String SECRET_KEY = "#";
+    private final String SECRET_KEY = "0x4AAAAAADI5zFhE7h7Cq0Pq4AHAnc6pQzY";
 
     private static final String VERIFY_URL =
             "https://challenges.cloudflare.com/turnstile/v0/siteverify";

@@ -24,6 +24,14 @@
 
 </div>
 
+<div th:if="${param.error != null and param.error[0] != 'captcha'}">
+    <p style="color:red">Usuario o contraseña incorrectos</p>
+</div>
+
+<div th:if="${param.error != null and param.error[0] == 'captcha'}">
+    <p style="color:red">Captcha inválido</p>
+</div>
+
 
 </body>
 </html>
