@@ -39,7 +39,8 @@ public class SecurityConfig {
                                  UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/h2-console/**").permitAll()
-                        .requestMatchers("/register", "/login", "/css/**", "/js/**").permitAll()
+                        // Agregamos "/" y "/ping" para que cualquier usuario pueda ver e interactuar con el formulario del ping
+                        .requestMatchers("/", "/ping", "/register", "/css/**", "/js/**").permitAll()
                         .anyRequest().authenticated()
                 )
 
@@ -49,15 +50,13 @@ public class SecurityConfig {
                 .headers(headers -> headers
                         .frameOptions(frameOptions -> frameOptions.sameOrigin())
                 )
-                .addFilterBefore(corsFilter, ChannelProcessingFilter.class)
-                .formLogin(form -> form
-                        .loginPage("/login")
-                        .defaultSuccessUrl("/", true)
-                        .failureHandler(failureHandler)
-                        .permitAll()
-                );
+                .addFilterBefore(corsFilter, ChannelProcessingFilter.class);
+
+        // Se eliminó por completo el bloque .formLogin() para deshabilitar el inicio de sesión
+
         return http.build();
     }
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {

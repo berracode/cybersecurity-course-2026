@@ -16,10 +16,6 @@ public class HashController {
         this.hashService = hashService;
     }
 
-    @GetMapping("/")
-    public String index() {
-        return "index";
-    }
 
     @PostMapping("/hash")
     public String procesarHash(@RequestParam("texto") String texto, Model model) {
