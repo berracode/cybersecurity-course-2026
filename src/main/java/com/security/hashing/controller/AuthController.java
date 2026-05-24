@@ -1,6 +1,6 @@
 package com.security.hashing.controller;
 
-import com.security.hashing.UserDto;
+import com.security.hashing.dto.UserDto;
 import com.security.hashing.entity.UserEntity;
 import com.security.hashing.repository.UserRepository;
 import com.security.hashing.service.TurnstileService;
@@ -11,7 +11,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @RequiredArgsConstructor
 @Controller

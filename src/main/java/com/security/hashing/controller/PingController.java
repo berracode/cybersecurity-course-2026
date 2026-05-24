@@ -24,6 +24,12 @@ public class PingController {
         return "ping";
     }
 
+    @GetMapping("/ping-insecure")
+    public String mostrarPingInsecure(Model model) {
+        model.addAttribute("modulo", "ping-insecure");
+        return "ping-insecure";
+    }
+
     @PostMapping("/ping")
     public String ejecutarPing(@RequestParam("ip") String ip, Model model) {
         model.addAttribute("modulo", "ping");
@@ -33,5 +39,22 @@ public class PingController {
         model.addAttribute("resultado", resultadoPing);
         model.addAttribute("ipIngresada", ip);
         return "ping";
+    }
+
+    // --- VERSIÓN INSEGURA (Para pruebas de inyección) ---
+
+    @PostMapping("/ping-insecure")
+    public String ejecutarPingInseguro(@RequestParam("ip") String ip, Model model) {
+        // Mantenemos el módulo "ping" para no romper el foco visual del sidebar
+        model.addAttribute("modulo", "ping-insecure");
+
+        // Invoca el método vulnerable que concatena con "cmd.exe /c"
+        String resultadoPing = commandService.ejecutarPingInseguro(ip);
+
+        model.addAttribute("resultado", resultadoPing);
+        model.addAttribute("ipIngresada", ip);
+
+        // Retorna la misma vista para ver el resultado de la inyección en la "consola"
+        return "ping-insecure";
     }
 }

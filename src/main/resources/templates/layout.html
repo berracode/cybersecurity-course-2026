@@ -42,6 +42,12 @@
                 </a>
             </li>
             <li class="nav-item">
+                <a th:href="@{/ping-insecure}" class="nav-link text-white"
+                   th:classappend="${modulo == 'ping-insecure' ? 'active' : ''}">
+                    <i class="bi bi-terminal me-2"></i> Comando Ping Inseguro
+                </a>
+            </li>
+            <li class="nav-item">
                 <a th:href="@{/hashing}" class="nav-link text-white"
                    th:classappend="${modulo == 'hashing' ? 'active' : ''}">
                     <i class="bi bi-shield-lock me-2"></i> Formulario Hashing

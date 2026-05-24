@@ -41,23 +41,21 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").permitAll()
                         // Permitimos el acceso público al login, registro y assets
                         .requestMatchers("/login", "/register", "/css/**", "/js/**").permitAll()
-                        // El index "/" y las actividades ahora requerirán estar autenticado
                         .anyRequest().authenticated()
                 )
                 // Habilitamos de nuevo el formulario de inicio de sesión
                 .formLogin(form -> form
-                        .loginPage("/login") // Si tienes una vista personalizada, si no, borra esta línea para usar la por defecto
-                        .defaultSuccessUrl("/ping", true) // Redirige al index ("/") tras un login exitoso
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/ping", true)
                         .permitAll()
                 )
-                // Configuración del Logout para limpiar sesión correctamente
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
                 )
                 .userDetailsService(userDetailsService)
-                .csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable()) //lo habilito y deshabilito para probar el CSRF
                 .headers(headers -> headers
                         .frameOptions(frameOptions -> frameOptions.sameOrigin())
                 )

@@ -1,4 +1,4 @@
-package com.security.hashing;
+package com.security.hashing.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
