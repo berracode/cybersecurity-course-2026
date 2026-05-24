@@ -39,20 +39,29 @@ public class SecurityConfig {
                                  UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/h2-console/**").permitAll()
-                        // Agregamos "/" y "/ping" para que cualquier usuario pueda ver e interactuar con el formulario del ping
-                        .requestMatchers("/", "/ping", "/register", "/css/**", "/js/**").permitAll()
+                        // Permitimos el acceso público al login, registro y assets
+                        .requestMatchers("/login", "/register", "/css/**", "/js/**").permitAll()
+                        // El index "/" y las actividades ahora requerirán estar autenticado
                         .anyRequest().authenticated()
                 )
-
+                // Habilitamos de nuevo el formulario de inicio de sesión
+                .formLogin(form -> form
+                        .loginPage("/login") // Si tienes una vista personalizada, si no, borra esta línea para usar la por defecto
+                        .defaultSuccessUrl("/ping", true) // Redirige al index ("/") tras un login exitoso
+                        .permitAll()
+                )
+                // Configuración del Logout para limpiar sesión correctamente
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll()
+                )
                 .userDetailsService(userDetailsService)
-
                 .csrf(csrf -> csrf.disable())
                 .headers(headers -> headers
                         .frameOptions(frameOptions -> frameOptions.sameOrigin())
                 )
                 .addFilterBefore(corsFilter, ChannelProcessingFilter.class);
-
-        // Se eliminó por completo el bloque .formLogin() para deshabilitar el inicio de sesión
 
         return http.build();
     }

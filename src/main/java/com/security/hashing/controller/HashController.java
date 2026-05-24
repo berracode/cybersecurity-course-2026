@@ -16,9 +16,16 @@ public class HashController {
         this.hashService = hashService;
     }
 
+    @GetMapping("/hashing")
+    public String hashing(Model model) {
+        model.addAttribute("modulo", "hashing");
+        return "hashing";
+    }
 
     @PostMapping("/hash")
     public String procesarHash(@RequestParam("texto") String texto, Model model) {
+        model.addAttribute("modulo", "hashing");
+
         String hashSeguro = hashService.generarHashSeguro(texto);
         String hashInseguro = hashService.generarHashInseguro(texto);
 
@@ -26,6 +33,6 @@ public class HashController {
         model.addAttribute("seguro", hashSeguro);
         model.addAttribute("inseguro", hashInseguro);
 
-        return "index";
+        return "hashing";
     }
 }

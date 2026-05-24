@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::main})}">
+<body>
+
+<main>
+    <div class="container-fluid" style="max-width: 750px;">
+
+        <div class="card shadow border-0 rounded-4 mb-4">
+            <div class="card-header bg-primary text-white p-3 rounded-top-4 border-0">
+                <h4 class="mb-0 d-flex align-items-center">
+                    <i class="bi bi-shield-lock-fill me-2"></i> Generador de Hashing
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form th:action="@{/hash}" method="post">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary">Texto plano a procesar:</label>
+                        <input type="text" name="texto" class="form-control form-control-lg border-secondary-subtle" required th:value="${original}" placeholder="Ingresa la cadena de texto...">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg px-4 fs-6">
+                        <i class="bi bi-gear-fill me-1"></i> Generar Hashes
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div th:if="${seguro}" class="card shadow border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-dark text-white-50 py-2 px-3 border-0">
+                <span class="small font-monospace"><i class="bi bi-cpu me-1"></i> Crypto Results</span>
+            </div>
+            <div class="card-body bg-white p-4">
+                <div class="mb-4">
+                    <strong class="text-danger d-block mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i> Inseguro (MD5):</strong>
+                    <code th:text="${inseguro}" class="text-break bg-light p-3 d-block rounded-3 border font-monospace text-danger"></code>
+                </div>
+
+                <div class="mb-4">
+                    <strong class="text-success d-block mb-1"><i class="bi bi-check-circle-fill me-1"></i> Seguro (Argon2id):</strong>
+                    <code th:text="${seguro}" class="text-break bg-light p-3 d-block rounded-3 border font-monospace text-dark text-wrap fs-6"></code>
+                </div>
+
+                <div class="alert alert-info border-0 bg-info-subtle text-info-emphasis d-flex align-items-center mb-0 rounded-3">
+                    <i class="bi bi-info-circle-fill me-3 fs-5"></i>
+                    <span class="small">Configuración Argon2id activa: 19MiB Memoria, 2 Iteraciones, 1 Paralelismo.</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

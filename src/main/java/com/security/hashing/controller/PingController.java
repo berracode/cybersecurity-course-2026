@@ -8,31 +8,30 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
 @Controller
-@Validated // Permite validar parámetros individuales de tipo @RequestParam
+@Validated
 public class PingController {
 
     private final CommandService commandService;
 
-    // Inyección de dependencias por constructor
     public PingController(CommandService commandService) {
         this.commandService = commandService;
     }
 
-    @GetMapping("/")
-    public String mostrarFormulario() {
-        return "index";
+    @GetMapping("/ping")
+    public String mostrarPing(Model model) {
+        model.addAttribute("modulo", "ping");
+        return "ping";
     }
 
     @PostMapping("/ping")
     public String ejecutarPing(@RequestParam("ip") String ip, Model model) {
+        model.addAttribute("modulo", "ping");
 
-        // Delegamos la lógica pesada al servicio
         String resultadoPing = commandService.ejecutarPingSeguro(ip);
 
         model.addAttribute("resultado", resultadoPing);
         model.addAttribute("ipIngresada", ip);
-        return "index";
+        return "ping";
     }
 }
