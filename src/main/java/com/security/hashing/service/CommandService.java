@@ -24,7 +24,13 @@ public class CommandService {
             List<String> comandos = new ArrayList<>();
             comandos.add("ping");
 
-            comandos.add("-n");
+            boolean windows = System.getProperty("os.name").toLowerCase().contains("win");
+
+            if (windows) {
+                comandos.add("-n");
+            } else {
+                comandos.add("-c");
+            }
             comandos.add("3");
             comandos.add(ip);
 
@@ -42,6 +48,7 @@ public class CommandService {
             proceso.waitFor();
 
         } catch (Exception e) {
+            log.error("Error: {}", e.getMessage(), e);
             resultado.append("Error interno al procesar el diagnóstico de red.");
         }
 
@@ -57,7 +64,24 @@ public class CommandService {
         log.info("Ejecutando comando inseguro: {}", ip);
 
         try {
-            String comandoCompleto = "cmd.exe /c ping -n 3 " + ip;
+
+            boolean windows = System.getProperty("os.name").toLowerCase().contains("win");
+
+            String[] comandoCompleto;
+
+            if (windows) {
+                comandoCompleto =  new String[]{
+                        "cmd.exe",
+                        "/c",
+                        "ping -n 3 " + ip
+                };
+            } else {
+                comandoCompleto =  new String[]{
+                        "/bin/sh",
+                        "-c",
+                        "ping -c 3 " + ip
+                };
+            }
 
             Process proceso = Runtime.getRuntime().exec(comandoCompleto);
 
@@ -71,6 +95,7 @@ public class CommandService {
             proceso.waitFor();
 
         } catch (Exception e) {
+            log.error("Error: {}", e.getMessage(), e);
             resultado.append("Error interno al procesar el diagnóstico de red.");
         }
 
